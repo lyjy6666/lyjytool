@@ -5,13 +5,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Image, FileJson, Code2, Sparkles, FileText, Wrench, Music, Clock, Send } from 'lucide-react';
+import { Image, FileJson, Code2, Sparkles, FileText, Wrench, Music, Clock, Send, Video, Archive } from 'lucide-react';
 import ImageConverter from '@/components/converters/ImageConverter';
 import TextConverter from '@/components/converters/TextConverter';
 import CodeConverter from '@/components/converters/CodeConverter';
 import DocumentConverter from '@/components/converters/DocumentConverter';
 import DeveloperTools from '@/components/converters/DeveloperTools';
 import AudioConverter from '@/components/converters/AudioConverter';
+import VideoConverter from '@/components/converters/VideoConverter';
+import CompressConverter from '@/components/converters/CompressConverter';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import Link from 'next/link';
 
@@ -54,15 +56,36 @@ export default function Home() {
         </div>
 
         {/* Main Content */}
-        <Tabs defaultValue="image" className="mx-auto max-w-5xl">
+        <Tabs defaultValue="document" className="mx-auto max-w-5xl">
           <div className="mb-8 flex justify-center">
             <TabsList className="inline-flex h-auto rounded-2xl bg-white/80 p-2 shadow-xl backdrop-blur-sm dark:bg-slate-900/80">
+              <TabsTrigger 
+                value="document"
+                className="group relative rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-orange-500 data-[state=active]:to-amber-600 data-[state=active]:text-white data-[state=active]:shadow-lg hover:scale-105 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-orange-500/20"
+              >
+                <FileText className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
+                文档转换
+              </TabsTrigger>
               <TabsTrigger 
                 value="image"
                 className="group relative rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg hover:scale-105 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-500/20"
               >
                 <Image className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
                 图片转换
+              </TabsTrigger>
+              <TabsTrigger 
+                value="video"
+                className="group relative rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-rose-500 data-[state=active]:to-pink-600 data-[state=active]:text-white data-[state=active]:shadow-lg hover:scale-105 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-rose-500/20"
+              >
+                <Video className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
+                视频转换
+              </TabsTrigger>
+              <TabsTrigger 
+                value="audio"
+                className="group relative rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:to-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg hover:scale-105 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/20"
+              >
+                <Music className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
+                音频转换
               </TabsTrigger>
               <TabsTrigger 
                 value="text"
@@ -79,13 +102,6 @@ export default function Home() {
                 代码工具
               </TabsTrigger>
               <TabsTrigger 
-                value="document"
-                className="group relative rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-orange-500 data-[state=active]:to-amber-600 data-[state=active]:text-white data-[state=active]:shadow-lg hover:scale-105 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-orange-500/20"
-              >
-                <FileText className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
-                文档转换
-              </TabsTrigger>
-              <TabsTrigger 
                 value="developer"
                 className="group relative rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-500 data-[state=active]:to-violet-600 data-[state=active]:text-white data-[state=active]:shadow-lg hover:scale-105 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-500/20"
               >
@@ -93,11 +109,11 @@ export default function Home() {
                 开发工具
               </TabsTrigger>
               <TabsTrigger 
-                value="audio"
-                className="group relative rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:to-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg hover:scale-105 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/20"
+                value="compress"
+                className="group relative rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300 data-[state=active]:bg-gradient-to-r data-[state=active]:from-slate-500 data-[state=active]:to-gray-600 data-[state=active]:text-white data-[state=active]:shadow-lg hover:scale-105 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-500/20"
               >
-                <Music className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
-                音频转换
+                <Archive className="mr-2 h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
+                压缩工具
               </TabsTrigger>
             </TabsList>
           </div>
@@ -222,6 +238,30 @@ export default function Home() {
             </Card>
           </TabsContent>
 
+          {/* Compress Tool */}
+          <TabsContent value="compress">
+            <Card className="border-0 bg-white/80 shadow-2xl backdrop-blur-sm dark:bg-slate-900/80">
+              <CardHeader className="space-y-4 border-b border-slate-200/50 pb-6 dark:border-slate-800/50">
+                <div className="flex items-center gap-4">
+                  <div className="rounded-xl bg-gradient-to-br from-slate-500 to-gray-600 p-3 shadow-lg shadow-slate-500/30">
+                    <Archive className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+                      全能压缩工具
+                    </CardTitle>
+                    <CardDescription className="mt-1 text-slate-600 dark:text-slate-400">
+                      支持图片、文档、视频、音频的智能压缩
+                    </CardDescription>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent className="p-6">
+                <CompressConverter />
+              </CardContent>
+            </Card>
+          </TabsContent>
+
           {/* Audio Converter */}
           <TabsContent value="audio">
             <Card className="border-0 bg-white/80 shadow-2xl backdrop-blur-sm dark:bg-slate-900/80">
@@ -242,6 +282,30 @@ export default function Home() {
               </CardHeader>
               <CardContent className="p-6">
                 <AudioConverter />
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Video Converter */}
+          <TabsContent value="video">
+            <Card className="border-0 bg-white/80 shadow-2xl backdrop-blur-sm dark:bg-slate-900/80">
+              <CardHeader className="space-y-4 border-b border-slate-200/50 pb-6 dark:border-slate-800/50">
+                <div className="flex items-center gap-4">
+                  <div className="rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 p-3 shadow-lg shadow-rose-500/30">
+                    <Video className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+                      视频工具
+                    </CardTitle>
+                    <CardDescription className="mt-1 text-slate-600 dark:text-slate-400">
+                      视频预览、信息查看和帧画面提取
+                    </CardDescription>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent className="p-6">
+                <VideoConverter />
               </CardContent>
             </Card>
           </TabsContent>
@@ -267,36 +331,65 @@ export default function Home() {
               <Clock className="h-6 w-6 text-white animate-pulse" />
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[425px]">
+          <DialogContent className="sm:max-w-[500px]">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-3 text-2xl">
+              <DialogTitle className="flex items-center gap-3 text-2xl font-bold">
                 <div className="rounded-full bg-gradient-to-br from-blue-500 to-purple-500 p-2">
                   <Clock className="h-5 w-5 text-white" />
                 </div>
-                2026.1.30 更新 V2.0
+                更新记录
               </DialogTitle>
             </DialogHeader>
-            <div className="py-4">
-              <div className="rounded-xl border border-blue-200 bg-gradient-to-r from-blue-50 to-purple-50 p-6 dark:border-blue-800 dark:from-blue-950/30 dark:to-purple-950/30">
-                <p className="text-lg font-semibold text-slate-900 dark:text-slate-100 text-center">
-                  🎉 网站焕新上线了！
-                </p>
-                <div className="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <div className="py-4 space-y-4">
+              {/* V2.1 - 突出显示 */}
+              <div className="rounded-2xl border-2 border-blue-400 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 p-6 shadow-xl shadow-blue-500/20 dark:border-blue-500 dark:from-blue-950/50 dark:via-purple-950/50 dark:to-pink-950/50 dark:shadow-blue-500/20">
+                <div className="mb-3 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex h-2 w-2 rounded-full bg-blue-500"></span>
-                    <span>新增图片、文本、代码、文档转换功能</span>
+                    <span className="inline-flex items-center rounded-full bg-gradient-to-r from-blue-600 to-purple-600 px-3 py-1 text-xs font-bold text-white shadow-lg">
+                      🎉 当前版本
+                    </span>
+                    <h3 className="text-xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent dark:from-blue-400 dark:via-purple-400 dark:to-pink-400">
+                      V2.1
+                    </h3>
+                  </div>
+                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                    2026.3.1
+                  </span>
+                </div>
+                <div className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg">✨</span>
+                    <span className="font-semibold">新增了大量功能</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex h-2 w-2 rounded-full bg-purple-500"></span>
-                    <span>新增开发者工具集（颜色、时间、哈希、二维码）</span>
+                    <span className="text-lg">🚀</span>
+                    <span className="font-semibold">增加了独立桌面应用</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex h-2 w-2 rounded-full bg-pink-500"></span>
-                    <span>新增音频格式转换功能</span>
+                    <span className="text-lg">🔧</span>
+                    <span className="font-semibold">已经修复了已知问题</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* V2.0 - 普通显示 */}
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 shadow-md dark:border-slate-700 dark:bg-slate-900/50">
+                <div className="mb-2 flex items-center justify-between">
+                  <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-200">
+                    V2.0
+                  </h3>
+                  <span className="text-xs text-slate-600 dark:text-slate-400">
+                    2026.1.31
+                  </span>
+                </div>
+                <div className="space-y-1.5 text-sm text-slate-600 dark:text-slate-400">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm">🌐</span>
+                    <span>网站焕新上线了，原网站已停用</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex h-2 w-2 rounded-full bg-green-500"></span>
-                    <span>全新现代化界面设计</span>
+                    <span className="text-sm">💎</span>
+                    <span>修复了已知问题，界面美观提升</span>
                   </div>
                 </div>
               </div>
